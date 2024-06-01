@@ -15,13 +15,12 @@ struct Node {
     int M, N;
     int **board;
     int *top;
-    bool expanded;
     bool player;
 
     // Node(){}
     Node(int _x, int _y, Node *_parent, int _M, int _N,
-          int **_board, const int *_top, bool _expanded, bool _player) :
-        x(_x), y(_y), parent(_parent), M(_M), N(_N), expanded(_expanded), player(_player)
+          int **_board, const int *_top, bool _player) :
+        x(_x), y(_y), parent(_parent), M(_M), N(_N), player(_player)
         //, children(N), expandable(N) {
         {
             // 复制board和top, board为M*N, top为N

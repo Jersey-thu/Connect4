@@ -6,7 +6,7 @@
 
 MCTS::MCTS(int _M, int _N, const int *_top, int **_board, int _noX, int _noY)
     : M(_M), N(_N), noX(_noX), noY(_noY) {
-    this->root = new Node(-1,-1,nullptr,_M,_N,_board,_top,0,0);
+    this->root = new Node(-1,-1,nullptr,_M,_N,_board,_top,0);
     std::srand(std::time(0));
 }
 
@@ -24,13 +24,13 @@ Node* MCTS::run(float seconds) {
         root->board[x][y] = root->player + 1;
         root->top[y]--;
         if(this->noX == x - 1 && this->noY == y) root->top[y]--;
-        root->children[y] = new Node(x, y, root, M, N, root->board, root->top, 0, !root->player);
+        root->children[y] = new Node(x, y, root, M, N, root->board, root->top, !root->player);
         return root->children[y];
     }
 
-    //! while (true) {
-    //     if((clock() - start) >= seconds * CLOCKS_PER_SEC)
-    //         break;
+    while (true) {
+        if((clock() - start) >= seconds * CLOCKS_PER_SEC)
+            break;
         Node *child = select(root);
         // std::cout << "select: " << child->x << " " << child->y << std::endl;
         // sleep(1);
@@ -40,39 +40,15 @@ Node* MCTS::run(float seconds) {
         // sleep(1);
         backpropagate(child, win);
 
-    // }
-    // Node *bestChild = nullptr;
-    // double bestWinRate = -1;
-    // for (auto child : root->children) {
-    //     double winRate = static_cast<double>(child->wins) / child->visits;
-    //     if (winRate > bestWinRate) {
-    //         bestWinRate = winRate;
-    //         bestChild = child;
-    //     }
-    // }
+    }
+
     // std::cout << "run end" << std::endl;
     // sleep(1);
     return getBestChild(this->root, 0.0);
-    // int x = bestChild->x;
-    // int y = bestChild->y;
-    // delete root;
-    // return new Node(x, y);
+
 }
 
 Node* MCTS::select(Node *node) {
-    // while (!node->children.empty()) {
-    //     Node *bestChild = nullptr;
-    //     double bestValue = -1;
-    //     for (auto child : node->children) {
-    //         double uctValue = static_cast<double>(child->wins) / child->visits +
-    //                           std::sqrt(2 * std::log(node->visits) / child->visits);
-    //         if (uctValue > bestValue) {
-    //             bestValue = uctValue;
-    //             bestChild = child;
-    //         }
-    //     }
-    //     node = bestChild;
-    // }
     while(node->expandable.empty())
     {
         if(node->parent && (isTie(N, node->top)
@@ -105,7 +81,7 @@ Node* MCTS::expand(Node *node) {
     int rnd = std::rand() % node->expandable.size();
     int y = node->expandable[rnd];
     int x = node->top[y] - 1;
-    Node* newnode = new Node(x, y, node, M, N, node->board, node->top, 0, !node->player);
+    Node* newnode = new Node(x, y, node, M, N, node->board, node->top, !node->player);
     newnode->board[x][y] = node->player + 1;
     newnode->top[y]--;
     if(this->noX == x - 1 && this->noY == y) newnode->top[y]--;
@@ -113,18 +89,13 @@ Node* MCTS::expand(Node *node) {
     node->expandable.erase(node->expandable.begin() + rnd);
     return node->children[y];
 }
-//     std::vector<Node *> validMoves = getValidMoves(node);
-//     if (validMoves.empty()) return node;
-//     Node *newNode = validMoves[std::rand() % validMoves.size()];
-//     node->children.push_back(newNode);
-//     return newNode;
-// }
+
 
 int MCTS::simulate(Node *node) {
     int win = getWin(node);
     if(win != -2)   
         return win;
-    Node* simNode = new Node(node->x, node->y, nullptr, M, N, node->board, node->top, 0, node->player);
+    Node* simNode = new Node(node->x, node->y, nullptr, M, N, node->board, node->top, node->player);
 
     while(win == -2)
     {
@@ -152,21 +123,8 @@ void MCTS::backpropagate(Node *node, int win) {
     }
 }
 
-// std::vector<Node *> MCTS::getValidMoves(Node *node) {
-//     std::vector<Node *> validMoves;
-//     for (int j = 0; j < N; j++) {
-//         if (top[j] > 0 && !(top[j] - 1 == noX && j == noY)) {
-//             validMoves.push_back(new Node(top[j] - 1, j, node));
-//         }
-//     }
-//     return validMoves;
-// }
-
-
 int MCTS::getWin(Node *node) {
     // 根据终局节点确定获胜方
-    // int x = node->x;
-    // int y = node->y;
     
     if (node->player && userWin(node->x, node->y, M, N, node->board)) {
         return 1; // 用户胜

@@ -15,7 +15,6 @@ public:
 
     int M, N;
     int noX, noY;
-    bool expanded = true;
     Node *root;
 
     Node* select(Node *node);
