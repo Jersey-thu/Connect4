@@ -2,6 +2,7 @@
 #include <unistd.h>
 #include "Point.h"
 #include "Strategy.h"
+#include "MCTS.h"
 
 using namespace std;
 
@@ -49,14 +50,22 @@ extern "C" Point *getPoint(const int M, const int N, const int *top, const int *
 	*/
 	//Add your own code below
 
-	//a naive example
-	for (int i = N-1; i >= 0; i--) {
-		if (top[i] > 0) {
-			x = top[i] - 1;
-			y = i;
-			break;
-		}
-	}
+	// 使用MCTS选择落子点
+    MCTS* mcts = new MCTS(M, N, top, board, noX, noY);
+
+    Node *bestMove = mcts->run(1); // 运行1000次模拟，可以调整
+    x = bestMove->x;
+    y = bestMove->y;
+    delete mcts;
+
+	// //a naive example
+	// for (int i = N-1; i >= 0; i--) {
+	// 	if (top[i] > 0) {
+	// 		x = top[i] - 1;
+	// 		y = i;
+	// 		break;
+	// 	}
+	// }
 
 	/*
 		不要更改这段代码

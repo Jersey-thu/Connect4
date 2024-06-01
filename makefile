@@ -1,11 +1,13 @@
-objects = ../so/Strategy.so ../so/Strategy.so.d
+objects = ./Strategy.so ./Strategy.so.d
 
 so:		# Make so for local test
-	g++ -Wall -std=c++11 -O2 -fpic -shared Judge.cpp Strategy.cpp -o ../so/Strategy.so
+	g++ -Wall -std=c++11 -O2 -fpic -shared Judge.cpp Strategy.cpp MCTS.cpp -o ./Strategy.so
 
 debug:	# Make so with -DDEBUG and -O0 for debug
 	# **Notice that output result is Strategy.so.d**
-	g++ -Wall -std=c++11 -O0 -DDEBUG -fpic -shared Judge.cpp Strategy.cpp -o ../so/Strategy.so.d
+	g++ -Wall -std=c++11 -O0 -DDEBUG -fpic -shared Judge.cpp Strategy.cpp MCTS.cpp -o ./Strategy.so.d
 
 clean:
 	rm -f $(objects)
+
+#  ./Compete/Compete ../../../connect4-x-2024IAIx_x2022010806-x-cpp/Strategy.so TestCases/2.so result.txt 1
