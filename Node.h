@@ -8,7 +8,7 @@
 
 struct Node {
     int x, y; // 落子点
-    int wins, visits;
+    int wins = 0, visits = 0;
     Node *parent;
     std::vector<Node *> children;
     std::vector<int> expandable;
@@ -42,7 +42,8 @@ struct Node {
             for (int i = 0; i < N; i++)
             {
                 children.push_back(nullptr);
-                expandable.push_back(i);
+                if(top[i] > 0)
+                    expandable.push_back(i);
             }
         }
 

@@ -61,8 +61,8 @@ Node* MCTS::select(Node *node) {
 }
 
 Node* MCTS::getBestChild(Node *node, double factor) {
-    double bestValue = -1.0;
-    Node *bestChild = nullptr;
+    double bestValue = -1*__DBL_MAX__;
+    Node *bestChild = node;
     for (auto child : node->children) {
         if(child)
         {
@@ -78,15 +78,40 @@ Node* MCTS::getBestChild(Node *node, double factor) {
 }
 
 Node* MCTS::expand(Node *node) {
+    if(node->expandable.empty())
+        return node;
     int rnd = std::rand() % node->expandable.size();
     int y = node->expandable[rnd];
     int x = node->top[y] - 1;
-    Node* newnode = new Node(x, y, node, M, N, node->board, node->top, !node->player);
-    newnode->board[x][y] = node->player + 1;
-    newnode->top[y]--;
-    if(this->noX == x - 1 && this->noY == y) newnode->top[y]--;
-    node->children[y] = newnode;
+    int **board = new int *[M];
+    for (int i = 0; i < M; i++)
+    {
+        board[i] = new int[N];
+        for (int j = 0; j < N; j++)
+        {
+            board[i][j] = node->board[i][j];
+        }
+    }
+    int *top = new int[N];
+    for (int i = 0; i < N; i++)
+    {
+        top[i] = node->top[i];
+    }
+    board[x][y] = (!node->player) + 1;
+    top[y]--;
+    if(this->noX == x - 1 && this->noY == y) top[y]--;
+    // Node* newnode = new Node(x, y, node, M, N, node->board, node->top, !node->player);
+    // newnode->board[x][y] = newnode->player + 1;
+    // newnode->top[y]--;
+    // if(this->noX == x - 1 && this->noY == y) newnode->top[y]--;
+    node->children[y] = new Node(x, y, node, M, N, board, top, !node->player);
     node->expandable.erase(node->expandable.begin() + rnd);
+    for (int i = 0; i < M; i++)
+    {
+        delete[] board[i];
+    }
+    delete[] board;
+    delete[] top;
     return node->children[y];
 }
 
