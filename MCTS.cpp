@@ -50,8 +50,8 @@ Node* MCTS::run(float seconds) {
     //         bestChild = child;
     //     }
     // }
-    std::cout << "run end" << std::endl;
-    sleep(1);
+    // std::cout << "run end" << std::endl;
+    // sleep(1);
     return getBestChild(this->root, 0.0);
     // int x = bestChild->x;
     // int y = bestChild->y;
