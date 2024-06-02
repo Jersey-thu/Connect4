@@ -160,7 +160,7 @@ int MCTS::simulate(Node *node) {
     }
     while(win == -2)
     {
-        player = player;
+        player = !player;
         int y;
         do
         {
