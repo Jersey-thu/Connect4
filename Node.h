@@ -1,17 +1,17 @@
 #ifndef NODE_H
 #define NODE_H
 
-#include <vector>
+
 #include "Judge.h"
 #include <iostream>
-#include <unistd.h>
 
 struct Node {
     int x, y; // 落子点
     int wins = 0, visits = 0;
     Node *parent;
-    std::vector<Node *> children;
-    std::vector<int> expandable;
+    Node **children;
+    int *expandable;
+    int expandable_num = 0;
     int M, N;
     int **board;
     int *top;
@@ -39,11 +39,13 @@ struct Node {
                 top[i] = _top[i];
             }
             // 将children初始化为N个空指针, expandable初始化为N个自然数
+            children = new Node*[N];
+            expandable = new int[N];
             for (int i = 0; i < N; i++)
             {
-                children.push_back(nullptr);
+                children[i] = nullptr;
                 if(top[i] > 0)
-                    expandable.push_back(i);
+                    expandable[expandable_num++] = i;
             }
         }
 
@@ -59,8 +61,8 @@ struct Node {
             if(children[i] != nullptr)
                 delete children[i];
         }
-        children.clear();
-        expandable.clear();
+        delete[] children;
+        delete[] expandable;
     }
 
     int mustMove() {

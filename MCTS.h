@@ -2,9 +2,7 @@
 #define MCTS_H
 
 #include "Node.h"
-#include <vector>
 #include <cmath>
-#include <cstdlib>
 #include <ctime>
 
 class MCTS {
@@ -23,7 +21,8 @@ public:
     void backpropagate(Node *node, int result);
     // std::vector<Node *> getValidMoves(Node *node);
     // bool isTerminal(Node *node);
-    int getWin(Node *node);
+    inline int getWin(Node *node);
+    inline int getWin(bool player, int x, int y, int **board, int *top);
     Node* getBestChild(Node *node, double factor);
 };
 
