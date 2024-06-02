@@ -19,6 +19,7 @@ Node* MCTS::run(float seconds) {
     // std::cout << "into run" << std::endl;
     // sleep(1);
     int y = root->mustMove();
+    // std::cout<<"must move"<<y<<root->top[y]-1<<std::endl;
     if (y != -1) {
         int x = root->top[y] - 1;
         root->board[x][y] = root->player + 1;
@@ -27,6 +28,7 @@ Node* MCTS::run(float seconds) {
         root->children[y] = new Node(x, y, root, M, N, root->board, root->top, !root->player);
         return root->children[y];
     }
+
 
     while (true) {
         if((clock() - start) >= seconds * CLOCKS_PER_SEC)
@@ -51,9 +53,7 @@ Node* MCTS::run(float seconds) {
 Node* MCTS::select(Node *node) {
     while(node->expandable.empty())
     {
-        if(node->parent && (isTie(N, node->top)
-            ||(node->player&&machineWin(node->x, node->y, M, N, node->board))
-            ||(!node->player&&userWin(node->x, node->y, M, N, node->board))))
+        if(node->parent && getWin(node) != -2)
                 return node;
         node = getBestChild(node, 0.7);
     }
@@ -151,10 +151,10 @@ void MCTS::backpropagate(Node *node, int win) {
 int MCTS::getWin(Node *node) {
     // 根据终局节点确定获胜方
     
-    if (node->player && userWin(node->x, node->y, M, N, node->board)) {
+    if (node->player && machineWin(node->x, node->y, M, N, node->board)) {
         return 1; // 用户胜
     }
-    if (!node->player && machineWin(node->x, node->y, M, N, node->board)) {
+    if (!node->player && userWin(node->x, node->y, M, N, node->board)) {
         return -1; // 机器胜
     }
     if (isTie(N, node->top)) {

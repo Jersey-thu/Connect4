@@ -57,7 +57,8 @@ extern "C" Point *getPoint(const int M, const int N, const int *top, const int *
     x = bestMove->x;
     y = bestMove->y;
     delete mcts;
-
+//0,8;1,8;1,7;5,8;8,8;
+//7,8;6,8;4,8;1,6;5,7;
 	// //a naive example
 	// for (int i = N-1; i >= 0; i--) {
 	// 	if (top[i] > 0) {
