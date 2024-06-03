@@ -24,3 +24,35 @@ $$I_j = \bar{X_j} + c\sqrt{\frac{2\ln(n)}{T_j(n)}}$$
 其中，TreePolicy对应选择(select)和扩展(expand)步骤，DefaultPolicy对应模拟(simulate)步骤，Backup对应回传(backpropagate)步骤。
 
 ## 策略说明
+
+本次算法实现的主函数为：
+```cpp
+Node* MCTS::run(float seconds) {
+    clock_t start = clock();
+
+    int y = root->mustMove();
+    if (y != -1) {
+        int x = root->top[y] - 1;
+        root->board[x][y] = root->player + 1;
+        root->top[y]--;
+        if(this->noX == x - 1 && this->noY == y) root->top[y]--;
+        root->children[y] = new Node(x, y, root, M, N, root->board, root->top, !root->player);
+        return root->children[y];
+    }
+
+    int cnt=0;
+    while (true) {
+        cnt++;
+        if((clock() - start) >= seconds * CLOCKS_PER_SEC)
+        {
+            break;
+        }
+        Node *child = select(root);
+        int win = simulate(child);
+        backpropagate(child, win);
+
+    }
+
+    return getBestChild(this->root, 0.0);
+}
+```

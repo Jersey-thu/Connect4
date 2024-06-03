@@ -56,6 +56,19 @@ extern "C" Point *getPoint(const int M, const int N, const int *top, const int *
     Node *bestMove = mcts->run(2.0);
     x = bestMove->x;
     y = bestMove->y;
+	// std::cout<<"root->"
+	// for(int i = 0; i < N; i++)
+	// {
+	// 	auto child = mcts->root->children[i];
+	// 	if(child)
+	// 	{
+	// 		std::cout<<"child"<<i<<std::endl;
+    //         std::cout<<"child->visits: "<<child->visits<<std::endl;
+    //         std::cout<<"child->wins: "<<child->wins<<std::endl;
+	// 	}
+
+	// }
+
     delete mcts;
 //0,8;1,8;1,7;5,8;8,8;
 //7,8;6,8;4,8;1,6;5,7;
