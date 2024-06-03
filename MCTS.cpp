@@ -58,7 +58,7 @@ Node* MCTS::select(Node *node) {
     {
         if(node->parent && getWin(node) != -2)
                 return node;
-        node = getBestChild(node, 0.55);
+        node = getBestChild(node, 0.7);
     }
     return expand(node);
 }
