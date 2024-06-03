@@ -56,9 +56,9 @@ Node* MCTS::run(float seconds) {
 Node* MCTS::select(Node *node) {
     while(node->expandable_num == 0)
     {
-        if(node->parent && getWin(node) != -2)
+        if(node->parent && (getWin(node) != -2))
                 return node;
-        node = getBestChild(node, 0.7);
+        node = getBestChild(node, 1.414);
     }
     return expand(node);
 }
