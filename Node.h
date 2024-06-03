@@ -73,17 +73,50 @@ struct Node {
             if(top[nextY] > 0)
             {
                 nextX = top[nextY] - 1;
-                board[nextX][nextY] = 1;
-                if(userWin(nextX, nextY, M, N, board))
+                if(player)
                 {
-                    board[nextX][nextY] = 0;
-                    return nextY;
+                    board[nextX][nextY] = 1;
+                    if(userWin(nextX, nextY, M, N, board))
+                    {
+                        board[nextX][nextY] = 0;
+                        return nextY;
+                    }
                 }
-                board[nextX][nextY] = 2;
-                if(machineWin(nextX, nextY, M, N, board))
+                else
                 {
-                    board[nextX][nextY] = 0;
-                    return nextY;
+                    board[nextX][nextY] = 2;
+                    if(machineWin(nextX, nextY, M, N, board))
+                    {
+                        board[nextX][nextY] = 0;
+                        return nextY;
+                    }
+                }
+                board[nextX][nextY] = 0;
+            }
+        }
+
+        for(nextY = 0; nextY < N; nextY++)
+        {
+            if(top[nextY] > 0)
+            {
+                nextX = top[nextY] - 1;
+                if(!player)
+                {
+                    board[nextX][nextY] = 1;
+                    if(userWin(nextX, nextY, M, N, board))
+                    {
+                        board[nextX][nextY] = 0;
+                        return nextY;
+                    }
+                }
+                else
+                {
+                    board[nextX][nextY] = 2;
+                    if(machineWin(nextX, nextY, M, N, board))
+                    {
+                        board[nextX][nextY] = 0;
+                        return nextY;
+                    }
                 }
                 board[nextX][nextY] = 0;
             }
