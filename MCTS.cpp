@@ -51,7 +51,7 @@ Node* MCTS::select(Node *node) {
         if(node->expandable_num > 0)
             return expand(node);
         else
-            node = getBestChild(node, 0.55);
+            node = getBestChild(node, 1.0);
     }
     return node;
 }
